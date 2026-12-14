@@ -21,6 +21,22 @@ All of it lives in `rules.js`:
 Change a number there and the scorer, the tick marks on the progress bars, and
 the rules page all follow.
 
+## Screen layouts
+
+On phones and the iPhone Duo the scorer and the reference sheet fit one screen
+with no scrolling. The scorer picks its layout from the window size
+(`LAYOUTS` in `index.html`; Safari can't report the fold itself):
+
+| Layout | When | Scorer |
+| --- | --- | --- |
+| `phone` | up to 640px wide, incl. the Duo closed | one tab per side, plus Rounds |
+| `duo-p` | Duo open, upright (~626 wide) | two sides: both cards side by side |
+| `duo-l` | Duo open, sideways (~890 wide, short) | history on the left, cards on the right |
+| `desk` | anything else | the ordinary scrolling page |
+
+Three-sided games keep a tab per player on the Duo, where three cards side by
+side would be too narrow.
+
 ## Shipping a change to the shared files
 
 `nav.css` and `rules.js` are loaded as `nav.css?v=N` / `rules.js?v=N` from all

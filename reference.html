@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Canasta">
-<link rel="stylesheet" href="nav.css?v=2">
+<link rel="stylesheet" href="nav.css?v=3">
 <style>
   :root{
     --bg:#0f1a14; --panel:#16241c; --panel2:#1d3026; --line:#2c4a39;
@@ -100,13 +100,32 @@
   @media screen and (max-width:620px){
     .card{zoom:1.2}
   }
+  /* sideways and short (the Duo open in landscape): the card shrinks to fit */
+  @media screen and (orientation:landscape) and (max-height:720px){
+    .card{zoom:1.5}
+    body.v-card{padding-bottom:0}
+    body.v-card main{padding-bottom:8px}
+  }
+  @media screen and (orientation:landscape) and (max-height:600px){ .card{zoom:1.25} }
+  /* upright on phones and the Duo: no desktop padding under the card, a
+     smaller card on the Duo open in Safari, and the caption gives way on
+     short screens */
+  @media screen and (orientation:portrait) and (max-width:820px){
+    body.v-card{padding-bottom:0}
+    body.v-card main{padding-bottom:8px}
+  }
+  @media screen and (orientation:portrait) and (min-width:621px) and (max-width:820px) and (max-height:820px){ .card{zoom:1.6} }
+  @media screen and (max-height:600px){ body.v-card .cap{display:none} }
 
   /* ---------- phones: the full sheet on one screen, nothing to scroll ----------
      Same idea as the scorer: the page is a full-height column, the sheet takes
      what is left under the toolbar, and its blocks pair off two by two and
      spread their rows to fill it. Only if a very short phone can't fit it all
      does the sheet scroll inside itself. */
-  @media screen and (max-width:640px){
+  /* phones, and the iPhone Duo closed, open upright and open sideways */
+  @media screen and (max-width:640px),
+         screen and (orientation:portrait) and (max-width:820px) and (max-height:1000px),
+         screen and (orientation:landscape) and (min-width:700px) and (max-width:1024px) and (min-height:440px) and (max-height:720px){
     body.v-sheet{height:100vh;height:100dvh;padding:0;overflow:hidden;
       display:flex;flex-direction:column}
     body.v-sheet header{flex:none}
@@ -130,13 +149,23 @@
     .lad div b{font-size:18px}
     .lad div span{font-size:10px}
   }
+  /* the Duo open sideways: all four tables in one row, the ladder under them */
+  @media screen and (orientation:landscape) and (min-width:700px) and (max-width:1024px) and (min-height:440px) and (max-height:720px){
+    body.v-sheet .sheet{grid-template-columns:repeat(4,minmax(0,1fr));
+      grid-template-rows:minmax(min-content,1fr) auto}
+  }
   /* tall phones: there is room for the type to come up a size */
-  @media screen and (max-width:640px) and (min-height:760px){
+  @media screen and (max-width:820px) and (min-height:760px){
     .r{font-size:15px}
     .blk h4{font-size:11px}
     .note{font-size:12px}
     .lad div b{font-size:21px}
     .lad div span{font-size:11px}
+  }
+  /* short and not narrow (the Duo closed in Safari): rows a touch smaller */
+  @media screen and (max-width:640px) and (max-height:580px){
+    .r{font-size:12px}
+    .note{font-size:10.5px}
   }
   /* narrow phones: two columns get tight, so the type comes down a step */
   @media screen and (max-width:380px){
@@ -150,7 +179,7 @@
     .lad div span{font-size:9px}
   }
   /* short phones (SE-class): squeeze the chrome and the row padding */
-  @media screen and (max-width:640px) and (max-height:620px){
+  @media screen and (max-width:1024px) and (max-height:620px){
     body.v-sheet .toolbar{margin-bottom:6px}
     body.v-sheet .seg button{padding:5px 10px}
     body.v-sheet #print{padding:6px 12px}
@@ -244,7 +273,7 @@
   </section>
 </main>
 
-<script src="rules.js?v=2"></script>
+<script src="rules.js?v=3"></script>
 <script>
 const el = id => document.getElementById(id);
 
