@@ -167,6 +167,24 @@
   body.fit .pts .f input.num{width:100%;padding:7px 8px}
   body.fit .entry details.counter{margin:4px 0 0}
   body.fit .pts:has(details[open]){grid-template-columns:1fr}
+  /* An open tally takes over its card instead of making it scroll: the
+     canastas and the other field step aside, leaving the field being counted,
+     its four boxes and a Done button. Counts stay put after Done. */
+  body.fit .entry:has(details.counter[open]) .cans,
+  body.fit .entry:has(details.counter[open]) .sub,
+  body.fit .entry:has(details.counter[open]) .pts>div:not(:has(details[open])){display:none}
+  body.fit .entry:has(details.counter[open]) .pts{margin-top:0}
+  body.fit .pts>div:has(details[open]){justify-content:flex-start}
+  body.fit details.counter[open]{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  body.fit details.counter[open] summary{order:2;background:var(--gold);color:#241a05;
+    border-radius:8px;padding:10px;text-align:center;font-size:15px;font-weight:600}
+  body.fit details.counter[open] summary::before{content:none}
+  body.fit details.counter[open] .co{display:none}
+  body.fit details.counter[open] .dn{display:inline}
+  body.fit details.counter[open] .cgrid{gap:8px;margin:0}
+  body.fit details.counter[open] .cgrid input.num{min-height:46px;font-size:20px}
+  body.fit details.counter[open] .cgrid label{font-size:12px}
+  body.fit details.counter[open] .hint{margin:0}
   /* a card squeezed narrow (three sides side by side) goes to one column */
   @container (max-width:210px){
     body.fit .cans,body.fit .pts{grid-template-columns:1fr}
@@ -255,6 +273,39 @@
     body.fit .pts{margin-top:6px}
     body.fit .pts .f input.num{padding:5px 8px}
   }
+  /* very short phones - the Duo closed in Safari runs ~480-540 tall: labels
+     move beside their controls and the chrome slims down, so the card still
+     fits whole instead of scrolling */
+  @media (max-height:560px){
+    body.phone.game header{padding-top:5px;padding-bottom:5px}
+    body.phone.game main{padding-top:6px}
+    body.phone.game .board .t{display:grid;grid-template-columns:minmax(0,1fr) auto;
+      align-items:baseline;column-gap:6px;padding:4px 8px;text-align:left}
+    body.phone.game .board .name{grid-column:1}
+    body.phone.game .board .meld{grid-column:2;grid-row:1;white-space:nowrap}
+    body.phone.game .board .score{grid-column:1/-1;font-size:19px;line-height:1.1}
+    body.phone.game .picks{padding:5px 10px;margin:5px 0}
+    body.phone.game .seg button{padding:4px 4px}
+    body.phone.game .q{line-height:1.1}
+    body.phone.game .tabs button small{display:none}
+    body.phone.game .tabs button{padding:3px 4px 4px}
+    body.phone.game .tabs{margin-bottom:5px}
+    body.phone.game .entries{margin-bottom:5px}
+    body.phone .entry{padding:6px 10px}
+    body.phone .cans .f,body.phone .pts .f{flex-direction:row;align-items:center;gap:6px}
+    body.phone .cans .f label,body.phone .pts .f label{flex:1 1 auto;min-width:0;line-height:1.15}
+    body.phone .cans .step{flex:0 0 auto;width:62%;max-width:150px;height:34px}
+    body.phone .cans .step button{min-width:26px}
+    body.phone .cans .step output{font-size:18px}
+    body.phone .cans{gap:5px 12px}
+    body.phone .entry .sub{margin-top:6px}
+    body.phone .pts{margin-top:5px;gap:5px 12px}
+    body.phone .pts .f input.num{width:55%;min-height:34px;padding:4px 8px;font-size:18px}
+    body.phone .entry details.counter{margin-top:2px}
+    body.phone.game .dock{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+    body.phone.game .dock .dt b{font-size:15px}
+    body.phone.game .dock button{padding:8px 14px}
+  }
   @media (max-width:370px){
     body.fit.game .dock>div{gap:8px}
     body.fit.game .dock button{padding:10px 12px}
@@ -273,6 +324,7 @@
   details.counter{margin:2px 0 10px}
   details.counter summary{font-size:12px;color:var(--gold);cursor:pointer;list-style:none}
   details.counter summary::-webkit-details-marker{display:none}
+  .dn{display:none}
   details.counter summary::before{content:"\25B8  "}
   details.counter[open] summary::before{content:"\25BE  "}
   .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
@@ -632,7 +684,9 @@ const THREES = 'black 3s go in the ' + SCORE.blackThree +
                ', a red 3 caught in hand in the ' + SCORE.red3InHand;
 
 const counter = (i,f) =>
-  '<details class="counter"><summary>count it out</summary>' +
+  // one tally open per card (name= makes them an exclusive group)
+  '<details class="counter" name="tally-' + i + '"><summary><span class="co">count it out</span>' +
+    '<span class="dn">Done</span></summary>' +
     '<div class="cgrid" data-count="' + i + '-' + f + '">' +
       CARD_VALUES.map(c => '<div><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" ' +
         'autocomplete="off" placeholder="0" data-v="' + c.v + '">' +
@@ -764,6 +818,14 @@ app.addEventListener('focusin', e => {
   const el = e.target;
   if (el.classList && el.classList.contains('num')) setTimeout(() => el.select(), 0);
 });
+
+// Older browsers ignore <details name>, so close a card's other tally by hand.
+// toggle doesn't bubble; catching it on the way down still works.
+app.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.open || !d.classList || !d.classList.contains('counter')) return;
+  d.closest('.entry').querySelectorAll('details.counter[open]').forEach(o => { if (o !== d) o.open = false; });
+}, true);
 
 $('#reset').onclick = () => { S = null; draft = []; renderSetup(); };
 
