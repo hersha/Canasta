@@ -167,6 +167,21 @@
     .r{font-size:12px}
     .note{font-size:10.5px}
   }
+  /* very short phones (the Duo closed in Safari): rows as tight as they go */
+  @media screen and (max-width:640px) and (max-height:540px){
+    body.v-sheet main{padding-top:6px}
+    body.v-sheet .toolbar{margin-bottom:5px}
+    body.v-sheet .seg button{padding:4px 10px}
+    body.v-sheet #print{padding:5px 12px}
+    body.v-sheet .sheet{gap:5px}
+    .blk{padding:5px 8px}
+    .blk h4{font-size:9px;padding-bottom:2px}
+    .r{padding:0;line-height:1.25}
+    .note{font-size:9.5px;line-height:1.25;margin-top:3px;padding-top:2px}
+    .lad div{padding:3px 2px}
+    .lad div b{font-size:15px}
+    .lad div span{font-size:9px}
+  }
   /* narrow phones: two columns get tight, so the type comes down a step */
   @media screen and (max-width:380px){
     body.v-sheet main{padding:6px 8px 8px}
