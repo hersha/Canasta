@@ -133,7 +133,10 @@
   body.fit.game main>*{flex:none}
   body.fit.game .rnd,body.fit.game .refwrap,body.fit.game .next{display:none}
 
-  body.fit.game .win{padding:7px 12px;font-size:15px;margin-bottom:8px;border-radius:10px}
+  /* a finished game's banner stays one slim line, so the card below still fits */
+  body.fit.game .win{padding:5px 12px;font-size:14px;line-height:1.3;margin-bottom:6px;border-radius:9px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.fit.game .called{padding-top:2px;font-size:10px}
   body.fit.game .board{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
   body.fit.game .board .t{padding:6px 8px;border-radius:10px}
   body.fit.game .board .name{font-size:12px}
@@ -222,6 +225,10 @@
   /* ---- Duo open, sideways: two panes ----
      left: scoreboard, the round questions and the history, always in view
      right: the entry cards (tabbed only for three sides) and Save */
+  /* Sized to the screen with Safari's toolbars tucked away (lvh), so the page
+     is a little taller than the window while they show: one swipe up hides
+     them, exactly as on an ordinary page, and then everything fits. */
+  body.duo-l.game{height:100vh;height:100lvh;overflow:visible}
   body.duo-l.game main{display:grid;column-gap:14px;padding-bottom:8px;
     grid-template-columns:minmax(0,40%) minmax(0,1fr);
     /* the tabs share rows with the win banner and scoreboard, so both panes
@@ -273,39 +280,39 @@
     body.fit .pts{margin-top:6px}
     body.fit .pts .f input.num{padding:5px 8px}
   }
-  /* very short phones - the Duo closed in Safari runs ~480-540 tall: labels
+  /* very short phones - the Duo closed in Safari runs ~480-570 tall: labels
      move beside their controls and the chrome slims down, so the card still
-     fits whole instead of scrolling */
-  @media (max-height:560px){
-    body.phone.game header{padding-top:5px;padding-bottom:5px}
-    body.phone.game main{padding-top:6px}
-    body.phone.game .board .t{display:grid;grid-template-columns:minmax(0,1fr) auto;
+     fits whole instead of scrolling. JS adds .tight below 560px tall, and
+     whenever the card would not otherwise fit (a win banner, long names). */
+
+    body.phone.tight.game header{padding-top:5px;padding-bottom:5px}
+    body.phone.tight.game main{padding-top:6px}
+    body.phone.tight.game .board .t{display:grid;grid-template-columns:minmax(0,1fr) auto;
       align-items:baseline;column-gap:6px;padding:4px 8px;text-align:left}
-    body.phone.game .board .name{grid-column:1}
-    body.phone.game .board .meld{grid-column:2;grid-row:1;white-space:nowrap}
-    body.phone.game .board .score{grid-column:1/-1;font-size:19px;line-height:1.1}
-    body.phone.game .picks{padding:5px 10px;margin:5px 0}
-    body.phone.game .seg button{padding:4px 4px}
-    body.phone.game .q{line-height:1.1}
-    body.phone.game .tabs button small{display:none}
-    body.phone.game .tabs button{padding:3px 4px 4px}
-    body.phone.game .tabs{margin-bottom:5px}
-    body.phone.game .entries{margin-bottom:5px}
-    body.phone .entry{padding:6px 10px}
-    body.phone .cans .f,body.phone .pts .f{flex-direction:row;align-items:center;gap:6px}
-    body.phone .cans .f label,body.phone .pts .f label{flex:1 1 auto;min-width:0;line-height:1.15}
-    body.phone .cans .step{flex:0 0 auto;width:62%;max-width:150px;height:34px}
-    body.phone .cans .step button{min-width:26px}
-    body.phone .cans .step output{font-size:18px}
-    body.phone .cans{gap:5px 12px}
-    body.phone .entry .sub{margin-top:6px}
-    body.phone .pts{margin-top:5px;gap:5px 12px}
-    body.phone .pts .f input.num{width:55%;min-height:34px;padding:4px 8px;font-size:18px}
-    body.phone .entry details.counter{margin-top:2px}
-    body.phone.game .dock{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
-    body.phone.game .dock .dt b{font-size:15px}
-    body.phone.game .dock button{padding:8px 14px}
-  }
+    body.phone.tight.game .board .name{grid-column:1}
+    body.phone.tight.game .board .meld{grid-column:2;grid-row:1;white-space:nowrap}
+    body.phone.tight.game .board .score{grid-column:1/-1;font-size:19px;line-height:1.1}
+    body.phone.tight.game .picks{padding:5px 10px;margin:5px 0}
+    body.phone.tight.game .seg button{padding:4px 4px}
+    body.phone.tight.game .q{line-height:1.1}
+    body.phone.tight.game .tabs button small{display:none}
+    body.phone.tight.game .tabs button{padding:3px 4px 4px}
+    body.phone.tight.game .tabs{margin-bottom:5px}
+    body.phone.tight.game .entries{margin-bottom:5px}
+    body.phone.tight .entry{padding:6px 10px}
+    body.phone.tight .cans .f,body.phone.tight .pts .f{flex-direction:row;align-items:center;gap:6px}
+    body.phone.tight .cans .f label,body.phone.tight .pts .f label{flex:1 1 auto;min-width:0;line-height:1.15}
+    body.phone.tight .cans .step{flex:0 0 auto;width:62%;max-width:150px;height:34px}
+    body.phone.tight .cans .step button{min-width:26px}
+    body.phone.tight .cans .step output{font-size:18px}
+    body.phone.tight .cans{gap:5px 12px}
+    body.phone.tight .entry .sub{margin-top:6px}
+    body.phone.tight .pts{margin-top:5px;gap:5px 12px}
+    body.phone.tight .pts .f input.num{width:55%;min-height:34px;padding:4px 8px;font-size:18px}
+    body.phone.tight .entry details.counter{margin-top:2px}
+    body.phone.tight.game .dock{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+    body.phone.tight.game .dock .dt b{font-size:15px}
+    body.phone.tight.game .dock button{padding:8px 14px}
   @media (max-width:370px){
     body.fit.game .dock>div{gap:8px}
     body.fit.game .dock button{padding:10px 12px}
@@ -599,6 +606,19 @@ function layoutMode(){
   // side by side only while each card keeps a workable width
   b.toggle('sbs', (layout === 'duo-p' || layout === 'duo-l') && !!S && S.teams.length <= 2);
 }
+// On a phone, slim the chrome (.tight) when the screen is very short, or
+// when the open team card would otherwise have to scroll.
+const VSHORT = matchMedia('(max-height:560px)');
+function fitTight(){
+  const b = document.body.classList;
+  if (layout !== 'phone' || !b.contains('game')) { b.remove('tight'); return; }
+  if (VSHORT.matches) { b.add('tight'); return; }
+  const card = document.querySelector('.entries:not([hidden]) .entry:not([hidden])');
+  if (!card || card.querySelector('details.counter[open]')) return;
+  b.remove('tight');
+  if (card.scrollHeight > card.clientHeight + 1) b.add('tight');
+}
+addEventListener('resize', fitTight);
 // turning or unfolding the phone re-picks the layout, and the tabs to match
 LAYOUTS.forEach(l => l[1].addEventListener('change', () => {
   layoutMode();
@@ -630,6 +650,7 @@ function showTab(t){
     p.hidden = sbs ? tab === 'rounds' : p.dataset.panel !== String(tab);
   });
   app.querySelector('[data-panel="rounds"]').hidden = !(side || tab === 'rounds');
+  fitTight();
 }
 
 // Going out and the perfect deal belong to one side per round, so they are a

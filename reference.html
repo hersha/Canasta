@@ -153,6 +153,8 @@
   @media screen and (orientation:landscape) and (min-width:700px) and (max-width:1024px) and (min-height:440px) and (max-height:720px){
     body.v-sheet .sheet{grid-template-columns:repeat(4,minmax(0,1fr));
       grid-template-rows:minmax(min-content,1fr) auto}
+    /* sized with Safari's toolbars tucked away, so one swipe up hides them */
+    body.v-sheet{height:100vh;height:100lvh;overflow:visible}
   }
   /* tall phones: there is room for the type to come up a size */
   @media screen and (max-width:820px) and (min-height:760px){

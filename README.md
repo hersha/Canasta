@@ -37,6 +37,11 @@ with no scrolling. The scorer picks its layout from the window size
 Three-sided games keep a tab per player on the Duo, where three cards side by
 side would be too narrow.
 
+On a very short phone screen, or whenever the open card would otherwise have to
+scroll (a win banner, long names), the scorer adds `.tight` to the body to slim
+its chrome. Sideways on the Duo, both pages are sized to the screen without
+Safari's toolbars (`100lvh`), so one swipe up hides them.
+
 ## Shipping a change to the shared files
 
 `nav.css` and `rules.js` are loaded as `nav.css?v=N` / `rules.js?v=N` from all
